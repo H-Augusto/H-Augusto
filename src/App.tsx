@@ -53,25 +53,6 @@ const Badge = ({ label, tone, logo }: {
 /* Dados reais (currículo + projetos do GitHub)                        */
 /* ------------------------------------------------------------------ */
 
-const STACK: Array<[string, string | undefined]> = [
-  ["Node.js", "nodedotjs"],
-  ["JavaScript", "javascript"],
-  ["TypeScript", "typescript"],
-  ["Java", "openjdk"],
-  ["SQL", "mysql"],
-  ["PHP", "php"],
-  ["HTML5", "html5"],
-  ["CSS3", "css3"],
-  ["Git", "git"],
-  ["GitHub", "github"],
-];
-
-const FOCUS: Array<[string, string | undefined]> = [
-  ["Linux", "linux"],
-  ["Redes", "cisco"],
-  ["Cibersegurança", undefined],
-];
-
 interface Project {
   name: string;
   desc: string;
@@ -80,29 +61,24 @@ interface Project {
 
 const projects: Project[] = [
   {
+    name: "enterprise-network-infrastructure",
+    desc: "Laboratório de redes empresariais no Cisco Packet Tracer — VLANs, trunks, roteamento inter-VLAN, DHCP e DNS",
+    fallbackLang: "Redes",
+  },
+  {
+    name: "piHole-Cyber-Security-Learning",
+    desc: "Laboratório de DNS e bloqueio de domínios com Pi-hole",
+    fallbackLang: "Redes",
+  },
+  {
     name: "Sistema-Oficina",
     desc: "API REST com Node.js + TypeScript — arquitetura em camadas, Zod, bcrypt e MySQL",
     fallbackLang: "TypeScript",
   },
   {
-    name: "piHole-Cyber-Security-Learning",
-    desc: "Laboratório de estudo em redes e cibersegurança com Pi-hole",
-    fallbackLang: "Shell",
-  },
-  {
-    name: "Health-Data-Registration",
-    desc: "Registro de dados de saúde em PHP — PDO, prepared statements e transações",
-    fallbackLang: "PHP",
-  },
-  {
-    name: "Desafio_dev",
-    desc: "Desafio técnico para vaga — lógica de programação",
-    fallbackLang: "JavaScript",
-  },
-  {
-    name: "Cadastro-aluno",
-    desc: "Orientação a objetos em Java — cadastro, médias e aprovação",
-    fallbackLang: "Java",
+    name: "Miniprojeto_Ecommerce_Heitor_BNV5",
+    desc: "E-commerce modular em TypeScript/Node.js — produtos, carrinho, pedidos e relatórios",
+    fallbackLang: "TypeScript",
   },
 ];
 
@@ -112,9 +88,9 @@ const projects: Project[] = [
 
 const Header = () => (
   <p align="center">
-    <strong>Estudante de Desenvolvimento de Sistemas</strong>
+    <strong>Estudante de TI</strong>
     <br />
-    Infraestrutura · Redes · Cibersegurança · Linux
+    Redes · Linux · Infraestrutura · Cibersegurança
   </p>
 );
 
@@ -134,11 +110,11 @@ const Stats = ({ version }: { version: string }) => (
   </div>
 );
 
-const LanguagesCard = ({ version }: { version: string }) => (
+const FocusCard = ({ version }: { version: string }) => (
   <div align="center">
     <img
-      src={asset("languages.svg", version)}
-      alt="Linguagens mais usadas"
+      src={asset("focus.svg", version)}
+      alt="Foco atual: Linux, redes, cibersegurança e TypeScript"
       width="440"
     />
   </div>
@@ -146,31 +122,25 @@ const LanguagesCard = ({ version }: { version: string }) => (
 
 const Stack = () => (
   <div align="center">
-    <Badge label="Node.js" tone="gray" logo="nodedotjs" />
-    {" "}
-    <Badge label="JavaScript" tone="gray" logo="javascript" />
-    {" "}
-    <Badge label="TypeScript" tone="gray" logo="typescript" />
-    {" "}
-    <Badge label="Java" tone="gray" logo="openjdk" />
-    {" "}
-    <Badge label="SQL" tone="gray" logo="mysql" />
-    {" "}
-    <Badge label="PHP" tone="gray" logo="php" />
-    <br />
-    <Badge label="HTML5" tone="gray" logo="html5" />
-    {" "}
-    <Badge label="CSS3" tone="gray" logo="css3" />
-    {" "}
-    <Badge label="Git" tone="gray" logo="git" />
-    {" "}
-    <Badge label="GitHub" tone="gray" logo="github" />
-    <br />
     <Badge label="Linux" tone="blue" logo="linux" />
+    {" "}
+    <Badge label="Ubuntu Server" tone="blue" logo="ubuntu" />
     {" "}
     <Badge label="Redes" tone="blue" logo="cisco" />
     {" "}
     <Badge label="Cibersegurança" tone="blue" />
+    <br />
+    <Badge label="TypeScript" tone="gray" logo="typescript" />
+    {" "}
+    <Badge label="Node.js" tone="gray" logo="nodedotjs" />
+    {" "}
+    <Badge label="JavaScript" tone="gray" logo="javascript" />
+    {" "}
+    <Badge label="SQL" tone="gray" logo="mysql" />
+    <br />
+    <Badge label="Git" tone="gray" logo="git" />
+    {" "}
+    <Badge label="GitHub" tone="gray" logo="github" />
   </div>
 );
 
@@ -204,7 +174,7 @@ const Footer = () => (
     <p align="center">
       <a href="mailto:heitorrpaulista@gmail.com">Email</a>
       {" · "}
-      <a href="https://www.linkedin.com/in/heitor-augusto-roque-paulista-465349359">
+      <a href="https://www.linkedin.com/in/h-augusto">
         LinkedIn
       </a>
       {" · "}
@@ -213,7 +183,7 @@ const Footer = () => (
     <p align="center">
       <sub>
         Itajaí – SC · Português nativo · Inglês intermediário avançado ·
-        Buscando estágio em TI
+        Buscando estágio em infraestrutura, redes ou suporte técnico
       </sub>
     </p>
   </>
@@ -225,7 +195,6 @@ const Footer = () => (
 
 export function buildReadme(opts: {
   includeStats: boolean;
-  includeLanguages: boolean;
   repoLangs: RepoLangs;
   assetVersion: string;
 }): string {
@@ -240,10 +209,8 @@ export function buildReadme(opts: {
     parts.push(html(<Stats version={opts.assetVersion} />));
   }
 
-  if (opts.includeLanguages) {
-    parts.push("## Linguagens");
-    parts.push(html(<LanguagesCard version={opts.assetVersion} />));
-  }
+  parts.push("## Foco atual");
+  parts.push(html(<FocusCard version={opts.assetVersion} />));
 
   parts.push("## Stack");
   parts.push(html(<Stack />));

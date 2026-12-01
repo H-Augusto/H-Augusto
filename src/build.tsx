@@ -1,9 +1,10 @@
-import { existsSync, mkdirSync, writeFileSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { renderToStaticMarkup } from "react-dom/server";
 import { buildReadme, type RepoLangs } from "./App";
-import { LanguagesSvg, type LangRow } from "./components/Languages";
+import { FocusSvg } from "./components/Focus";
 import { StatsSvg, type StatsData } from "./components/Stats";
 import { TerminalSvg } from "./components/Terminal";
 
@@ -80,7 +81,6 @@ interface Repo {
   language: string | null;
   fork: boolean;
   stargazers_count: number;
-  languages_url: string;
 }
 
 interface ContributionsQuery {
@@ -94,25 +94,21 @@ interface ContributionsQuery {
 async function main(): Promise<void> {
   mkdirSync(assetsDir, { recursive: true });
 
-  /**
-   * Versão usada no `?v=` dos assets. Muda a cada dia, então:
-   * 1. o proxy de imagens do GitHub (camo) sempre busca o SVG novo;
-   * 2. o README ganha um commit por execução, o que evita que o GitHub
-   *    desative o workflow agendado após 60 dias sem atividade no repo.
-   */
-  const assetVersion = new Date()
-    .toISOString()
-    .slice(0, 10)
-    .replace(/-/g, "");
+  const buildDate = new Date().toISOString().slice(0, 10).replace(/-/g, "");
 
-  // 1. Terminal — sempre funciona, não depende de rede.
+  // 1. Terminal e card de foco — não dependem de rede.
   writeFileSync(
     join(assetsDir, "terminal.svg"),
     renderToStaticMarkup(<TerminalSvg />),
   );
+  writeFileSync(
+    join(assetsDir, "focus.svg"),
+    renderToStaticMarkup(<FocusSvg />),
+  );
   console.log("✅ assets/terminal.svg");
+  console.log("✅ assets/focus.svg");
 
-  // 2. Dados reais do GitHub → stats, linguagem de cada projeto e card de linguagens.
+  // 2. Dados reais do GitHub → stats e linguagem de cada projeto.
   const [user, repos, contrib] = await Promise.all([
     gh<User>("https://api.github.com/users/H-Augusto"),
     gh<Repo[]>(
@@ -159,44 +155,26 @@ async function main(): Promise<void> {
       );
       console.log("✅ assets/stats.svg");
     }
-
-    // 4. Card de linguagens — soma dos bytes por linguagem.
-    const langResults = await Promise.all(
-      own.map((r) => gh<Record<string, number>>(r.languages_url)),
-    );
-
-    const totals: Record<string, number> = {};
-    let grand = 0;
-
-    for (const langs of langResults) {
-      if (!langs) continue;
-      for (const [name, bytes] of Object.entries(langs)) {
-        totals[name] = (totals[name] ?? 0) + bytes;
-        grand += bytes;
-      }
-    }
-
-    if (grand > 0) {
-      const rows: LangRow[] = Object.entries(totals)
-        .sort((a, b) => b[1] - a[1])
-        .slice(0, 6)
-        .map(([name, bytes]) => ({ name, percent: (bytes / grand) * 100 }));
-      writeFileSync(
-        join(assetsDir, "languages.svg"),
-        renderToStaticMarkup(<LanguagesSvg rows={rows} />),
-      );
-      console.log("✅ assets/languages.svg");
-    }
   }
 
   // Se a API falhar mas já existir um card anterior, mantemos a seção.
   const includeStats = stats !== null || existsSync(join(assetsDir, "stats.svg"));
-  const includeLanguages = existsSync(join(assetsDir, "languages.svg"));
 
-  // 5. README final (assets com ?v= para furar o cache de imagem do GitHub).
+  /**
+   * Versão usada no `?v=` dos assets. Junta a data (garante um commit por
+   * execução semanal, mantendo o workflow ativo) com um hash do conteúdo
+   * (renova o cache de imagem do GitHub mesmo com vários builds no mesmo dia).
+   */
+  const hash = createHash("sha1");
+  for (const file of ["terminal.svg", "focus.svg", "stats.svg"]) {
+    const path = join(assetsDir, file);
+    if (existsSync(path)) hash.update(readFileSync(path));
+  }
+  const assetVersion = `${buildDate}-${hash.digest("hex").slice(0, 7)}`;
+
+  // 3. README final (assets com ?v= para furar o cache de imagem do GitHub).
   const readme = buildReadme({
     includeStats,
-    includeLanguages,
     repoLangs,
     assetVersion,
   });

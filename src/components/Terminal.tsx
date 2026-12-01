@@ -42,11 +42,11 @@ const lines: Line[] = [
     y: 84,
     parts: [
       {
-        text: "heitor-augusto — desenvolvimento de sistemas",
+        text: "heitor-augusto — estudante de ti",
         color: theme.gray,
       },
     ],
-    end: 366,
+    end: 272,
     begin: 1.05,
     dur: 0.95,
   },
@@ -64,7 +64,7 @@ const lines: Line[] = [
     y: 132,
     parts: [
       {
-        text: "infraestrutura · redes · cibersegurança · linux",
+        text: "linux · redes · infraestrutura · cibersegurança",
         color: theme.gray,
       },
     ],
@@ -85,10 +85,10 @@ const lines: Line[] = [
   {
     y: 180,
     parts: [
-      { text: "node  ts  java  php  mysql  |  ", color: theme.gray },
+      { text: "linux  redes  wazuh  |  ts  node  sql  |  ", color: theme.gray },
       { text: "online", color: theme.accent },
     ],
-    end: 330,
+    end: 396,
     begin: 5.7,
     dur: 0.85,
   },
