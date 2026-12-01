@@ -9,7 +9,7 @@ import { theme, MONO } from "../theme";
  */
 
 export interface StatsData {
-  /** repositórios públicos (sem forks, sem o repo de perfil) */
+  /** projetos públicos (sem forks e sem o repositório de perfil) */
   repos: number;
   /** estrelas recebidas nesses repositórios */
   stars: number;
@@ -32,7 +32,7 @@ interface Metric {
 }
 
 const metrics = (data: StatsData): Metric[] => [
-  { value: data.repos, label: "REPOSITÓRIOS" },
+  { value: data.repos, label: "PROJETOS" },
   data.contributions !== undefined
     ? { value: data.contributions, label: "CONTRIBUIÇÕES" }
     : { value: data.stars, label: "ESTRELAS" },
