@@ -15,18 +15,20 @@ export type RepoLangs = Record<string, string | undefined>;
 /* URLs e helpers                                                      */
 /* ------------------------------------------------------------------ */
 
-const STATS =
-  "https://github-readme-stats.vercel.app/api?username=H-Augusto" +
-  "&show_icons=true&count_private=true&hide=stars,issues,prs&hide_rank=true" +
-  "&theme=dark" +
-  "&bg_color=0d1117&text_color=8b949e&number_color=8b949e" +
-  "&title_color=2ea043&icon_color=2ea043&border_color=21262d";
+/**
+ * URL de um asset local com versão na query string.
+ * O GitHub serve imagens por um proxy de cache (camo); sem trocar a URL,
+ * um SVG atualizado pode continuar aparecendo na versão antiga por dias.
+ * O `?v=` muda a cada build e força o cache a ser renovado.
+ */
+const asset = (file: string, version: string): string =>
+  `assets/${file}?v=${version}`;
 
-type BadgeTone = "gray" | "green";
+type BadgeTone = "gray" | "blue";
 
-/** Badge no estilo for-the-badge, sempre cinza ou verde escuro. */
+/** Badge no estilo for-the-badge, sempre cinza ou azul. */
 const badge = (label: string, tone: BadgeTone, logo?: string): string => {
-  const color = tone === "gray" ? "30363d" : "238636";
+  const color = tone === "gray" ? "30363d" : "1f6feb";
   const params = new URLSearchParams({
     style: "for-the-badge",
     labelColor: "161b22",
@@ -116,22 +118,26 @@ const Header = () => (
   </p>
 );
 
-const Terminal = () => (
+const Terminal = ({ version }: { version: string }) => (
   <div align="center">
-    <img src="assets/terminal.svg" alt="terminal" width="620" />
+    <img src={asset("terminal.svg", version)} alt="terminal" width="620" />
   </div>
 );
 
-const Stats = () => (
-  <div align="center">
-    <img src={STATS} alt="GitHub Stats" height="165" />
-  </div>
-);
-
-const LanguagesCard = () => (
+const Stats = ({ version }: { version: string }) => (
   <div align="center">
     <img
-      src="assets/languages.svg"
+      src={asset("stats.svg", version)}
+      alt="Resumo do GitHub"
+      width="440"
+    />
+  </div>
+);
+
+const LanguagesCard = ({ version }: { version: string }) => (
+  <div align="center">
+    <img
+      src={asset("languages.svg", version)}
       alt="Linguagens mais usadas"
       width="440"
     />
@@ -160,11 +166,11 @@ const Stack = () => (
     {" "}
     <Badge label="GitHub" tone="gray" logo="github" />
     <br />
-    <Badge label="Linux" tone="green" logo="linux" />
+    <Badge label="Linux" tone="blue" logo="linux" />
     {" "}
-    <Badge label="Redes" tone="green" logo="cisco" />
+    <Badge label="Redes" tone="blue" logo="cisco" />
     {" "}
-    <Badge label="Cibersegurança" tone="green" />
+    <Badge label="Cibersegurança" tone="blue" />
   </div>
 );
 
@@ -196,13 +202,13 @@ const Projects = ({ repoLangs }: { repoLangs: RepoLangs }) => (
 const Footer = () => (
   <>
     <p align="center">
-      <a href="mailto:heitorrpaulista@gmail.com">📧 Email</a>
+      <a href="mailto:heitorrpaulista@gmail.com">Email</a>
       {" · "}
       <a href="https://www.linkedin.com/in/heitor-augusto-roque-paulista-465349359">
-        💼 LinkedIn
+        LinkedIn
       </a>
       {" · "}
-      <a href="https://github.com/H-Augusto">🐙 GitHub</a>
+      <a href="https://github.com/H-Augusto">GitHub</a>
     </p>
     <p align="center">
       <sub>
@@ -218,27 +224,32 @@ const Footer = () => (
 /* ------------------------------------------------------------------ */
 
 export function buildReadme(opts: {
+  includeStats: boolean;
   includeLanguages: boolean;
   repoLangs: RepoLangs;
+  assetVersion: string;
 }): string {
   const parts: string[] = [
     "# Heitor-Augusto",
     html(<Header />),
-    html(<Terminal />),
-    "## 📊 Estatísticas",
-    html(<Stats />),
+    html(<Terminal version={opts.assetVersion} />),
   ];
 
-  if (opts.includeLanguages) {
-    parts.push("## 🧠 Linguagens");
-    parts.push(html(<LanguagesCard />));
+  if (opts.includeStats) {
+    parts.push("## Estatísticas");
+    parts.push(html(<Stats version={opts.assetVersion} />));
   }
 
-  parts.push("## 🛠️ Stack");
+  if (opts.includeLanguages) {
+    parts.push("## Linguagens");
+    parts.push(html(<LanguagesCard version={opts.assetVersion} />));
+  }
+
+  parts.push("## Stack");
   parts.push(html(<Stack />));
-  parts.push("## 📁 Projetos");
+  parts.push("## Projetos");
   parts.push(html(<Projects repoLangs={opts.repoLangs} />));
-  parts.push("## 📫 Contato");
+  parts.push("## Contato");
   parts.push(html(<Footer />));
   parts.push(
     "<!-- README gerado por src/ (React + TypeScript) — rode `npm run build` para atualizar -->"

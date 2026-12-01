@@ -1,6 +1,6 @@
 /**
- * Paleta única do perfil: cinza + verde escuro.
- * Nada de neon — tudo em tons de cinza com verde escuro como único acento.
+ * Paleta única do perfil: cinza + azul.
+ * Nada de neon — tudo em tons de cinza com azul como único acento.
  */
 export const theme = {
   /** Fundo principal (quase preto) */
@@ -13,10 +13,10 @@ export const theme = {
   gray: "#8b949e",
   /** Cinza claro (texto de comando) */
   grayLight: "#c9d1d9",
-  /** Verde escuro — único acento */
-  green: "#2ea043",
-  /** Verde escuro mais profundo (badges) */
-  greenDark: "#238636",
+  /** Azul — único acento */
+  accent: "#58a6ff",
+  /** Azul mais profundo (badges e barras) */
+  accentDark: "#1f6feb",
 } as const;
 
 export const MONO =

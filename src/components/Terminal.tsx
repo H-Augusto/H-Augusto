@@ -3,7 +3,7 @@ import { theme, MONO } from "../theme";
 /**
  * Terminal animado do perfil — gerado em React (SVG + SMIL).
  * A animação digita as linhas em sequência e termina com cursor piscando.
- * Cores: apenas cinza + verde escuro (theme).
+ * Cores: apenas cinza + azul (theme).
  */
 
 const W = 620;
@@ -31,7 +31,7 @@ const lines: Line[] = [
   {
     y: 60,
     parts: [
-      { text: "$ ", color: theme.green },
+      { text: "$ ", color: theme.accent },
       { text: "whoami", color: theme.grayLight },
     ],
     end: 84,
@@ -53,7 +53,7 @@ const lines: Line[] = [
   {
     y: 108,
     parts: [
-      { text: "$ ", color: theme.green },
+      { text: "$ ", color: theme.accent },
       { text: "cat foco.txt", color: theme.grayLight },
     ],
     end: 132,
@@ -75,7 +75,7 @@ const lines: Line[] = [
   {
     y: 156,
     parts: [
-      { text: "$ ", color: theme.green },
+      { text: "$ ", color: theme.accent },
       { text: "stack && status", color: theme.grayLight },
     ],
     end: 156,
@@ -86,7 +86,7 @@ const lines: Line[] = [
     y: 180,
     parts: [
       { text: "node  ts  java  php  mysql  |  ", color: theme.gray },
-      { text: "online", color: theme.green },
+      { text: "online", color: theme.accent },
     ],
     end: 330,
     begin: 5.7,
@@ -168,7 +168,7 @@ export function TerminalSvg() {
           stroke={theme.border}
           strokeWidth="1"
         />
-        <circle cx="18" cy="17" r="5" fill={theme.greenDark} />
+        <circle cx="18" cy="17" r="5" fill={theme.accentDark} />
         <circle cx="36" cy="17" r="5" fill={theme.gray} opacity="0.3" />
         <circle cx="54" cy="17" r="5" fill={theme.gray} opacity="0.3" />
         <text
@@ -191,7 +191,7 @@ export function TerminalSvg() {
                 </tspan>
               ))}
               {i === lines.length - 1 && (
-                <tspan fill={theme.green} opacity="0">
+                <tspan fill={theme.accent} opacity="0">
                   ▌
                   <animate
                     attributeName="opacity"

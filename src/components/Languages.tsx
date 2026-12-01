@@ -1,7 +1,7 @@
 import { theme, MONO } from "../theme";
 
 /**
- * Card "Mais usadas" — linguagens reais do GitHub, na paleta cinza + verde escuro.
+ * Card "Mais usadas" — linguagens reais do GitHub, na paleta cinza + azul.
  * Gerado em React; as barras crescem com animação SMIL.
  */
 
@@ -65,7 +65,7 @@ export function LanguagesSvg({ rows }: { rows: LangRow[] }) {
         fontFamily={MONO}
         fontSize="14"
         fontWeight="600"
-        fill={theme.green}
+        fill={theme.accent}
       >
         Mais usadas
       </text>
@@ -108,7 +108,7 @@ export function LanguagesSvg({ rows }: { rows: LangRow[] }) {
               width="0"
               height="6"
               rx="3"
-              fill={theme.green}
+              fill={theme.accent}
             >
               <animate
                 attributeName="width"

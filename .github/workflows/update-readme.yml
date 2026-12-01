@@ -3,22 +3,33 @@ name: Atualizar README
 on:
   workflow_dispatch:
   schedule:
+    # toda segunda-feira, 06:00 UTC
     - cron: "0 6 * * 1"
 
 permissions:
   contents: write
 
+# Evita duas execuções concorrentes empurrando commits ao mesmo tempo.
+concurrency:
+  group: update-readme
+  cancel-in-progress: true
+
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 18
+          node-version: 22
           cache: npm
       - run: npm ci
-      - run: npm run build
+      - name: Gerar README e assets
+        run: npm run build
+        env:
+          # Usado nas chamadas à API do GitHub (evita o limite anônimo de 60 req/h).
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - name: Commitar se houver mudanças
         run: |
           git config user.name "github-actions[bot]"
