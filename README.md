@@ -2,15 +2,15 @@
 
 <p align="center"><strong>Estudante de TI</strong><br/>Redes · Linux · Infraestrutura · Cibersegurança</p>
 
-<div align="center"><img src="assets/terminal.svg?v=20261201-ef05428" alt="terminal" width="620"/></div>
+<div align="center"><img src="assets/terminal.svg?v=20261201-da52e57" alt="terminal" width="620"/></div>
 
 ## Estatísticas
 
-<div align="center"><img src="assets/stats.svg?v=20261201-ef05428" alt="Resumo do GitHub" width="440"/></div>
+<div align="center"><img src="assets/stats.svg?v=20261201-da52e57" alt="Resumo do GitHub" width="440"/></div>
 
 ## Foco atual
 
-<div align="center"><img src="assets/focus.svg?v=20261201-ef05428" alt="Foco atual: Linux, redes, cibersegurança e TypeScript" width="440"/></div>
+<div align="center"><img src="assets/focus.svg?v=20261201-da52e57" alt="Foco atual: Linux, redes, cibersegurança e TypeScript" width="440"/></div>
 
 ## Stack
 
