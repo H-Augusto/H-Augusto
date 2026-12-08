@@ -71,6 +71,11 @@ const projects: Project[] = [
     fallbackLang: "Redes",
   },
   {
+    name: "safeline-waf-homelab",
+    desc: "Home lab de segurança web — DVWA atrás do SafeLine WAF, atacado pelo Kali e defendido com rate limiting, autenticação e bloqueio por IP",
+    fallbackLang: "Cibersegurança",
+  },
+  {
     name: "Sistema-Oficina",
     desc: "API REST com Node.js + TypeScript — arquitetura em camadas, Zod, bcrypt e MySQL",
     fallbackLang: "TypeScript",

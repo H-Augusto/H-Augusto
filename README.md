@@ -2,15 +2,15 @@
 
 <p align="center"><strong>Estudante de TI</strong><br/>Redes · Linux · Infraestrutura · Cibersegurança</p>
 
-<div align="center"><img src="assets/terminal.svg?v=20261207-da52e57" alt="terminal" width="620"/></div>
+<div align="center"><img src="assets/terminal.svg?v=20261208-a935c86" alt="terminal" width="620"/></div>
 
 ## Estatísticas
 
-<div align="center"><img src="assets/stats.svg?v=20261207-da52e57" alt="Resumo do GitHub" width="440"/></div>
+<div align="center"><img src="assets/stats.svg?v=20261208-a935c86" alt="Resumo do GitHub" width="440"/></div>
 
 ## Foco atual
 
-<div align="center"><img src="assets/focus.svg?v=20261207-da52e57" alt="Foco atual: Linux, redes, cibersegurança e TypeScript" width="440"/></div>
+<div align="center"><img src="assets/focus.svg?v=20261208-a935c86" alt="Foco atual: Linux, redes, cibersegurança e TypeScript" width="440"/></div>
 
 ## Stack
 
@@ -18,7 +18,7 @@
 
 ## Projetos
 
-<table><thead><tr><th>Projeto</th><th>Descrição</th><th>Linguagem</th></tr></thead><tbody><tr><td><a href="https://github.com/H-Augusto/enterprise-network-infrastructure">enterprise-network-infrastructure</a></td><td>Laboratório de redes empresariais no Cisco Packet Tracer — VLANs, trunks, roteamento inter-VLAN, DHCP e DNS</td><td><code>Redes</code></td></tr><tr><td><a href="https://github.com/H-Augusto/piHole-Cyber-Security-Learning">piHole-Cyber-Security-Learning</a></td><td>Laboratório de DNS e bloqueio de domínios com Pi-hole</td><td><code>Redes</code></td></tr><tr><td><a href="https://github.com/H-Augusto/Sistema-Oficina">Sistema-Oficina</a></td><td>API REST com Node.js + TypeScript — arquitetura em camadas, Zod, bcrypt e MySQL</td><td><code>TypeScript</code></td></tr><tr><td><a href="https://github.com/H-Augusto/Miniprojeto_Ecommerce_Heitor_BNV5">Miniprojeto_Ecommerce_Heitor_BNV5</a></td><td>E-commerce modular em TypeScript/Node.js — produtos, carrinho, pedidos e relatórios</td><td><code>TypeScript</code></td></tr></tbody></table>
+<table><thead><tr><th>Projeto</th><th>Descrição</th><th>Linguagem</th></tr></thead><tbody><tr><td><a href="https://github.com/H-Augusto/enterprise-network-infrastructure">enterprise-network-infrastructure</a></td><td>Laboratório de redes empresariais no Cisco Packet Tracer — VLANs, trunks, roteamento inter-VLAN, DHCP e DNS</td><td><code>Redes</code></td></tr><tr><td><a href="https://github.com/H-Augusto/piHole-Cyber-Security-Learning">piHole-Cyber-Security-Learning</a></td><td>Laboratório de DNS e bloqueio de domínios com Pi-hole</td><td><code>Redes</code></td></tr><tr><td><a href="https://github.com/H-Augusto/safeline-waf-homelab">safeline-waf-homelab</a></td><td>Home lab de segurança web — DVWA atrás do SafeLine WAF, atacado pelo Kali e defendido com rate limiting, autenticação e bloqueio por IP</td><td><code>Cibersegurança</code></td></tr><tr><td><a href="https://github.com/H-Augusto/Sistema-Oficina">Sistema-Oficina</a></td><td>API REST com Node.js + TypeScript — arquitetura em camadas, Zod, bcrypt e MySQL</td><td><code>TypeScript</code></td></tr><tr><td><a href="https://github.com/H-Augusto/Miniprojeto_Ecommerce_Heitor_BNV5">Miniprojeto_Ecommerce_Heitor_BNV5</a></td><td>E-commerce modular em TypeScript/Node.js — produtos, carrinho, pedidos e relatórios</td><td><code>TypeScript</code></td></tr></tbody></table>
 
 ## Contato
 

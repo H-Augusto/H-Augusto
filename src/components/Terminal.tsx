@@ -85,10 +85,10 @@ const lines: Line[] = [
   {
     y: 180,
     parts: [
-      { text: "linux  redes  wazuh  |  ts  node  sql  |  ", color: theme.gray },
-      { text: "online", color: theme.accent },
+      { text: "linux  redes  |  ts  node  sql  |  ", color: theme.gray },
+      { text: "estudando cyber", color: theme.accent },
     ],
-    end: 396,
+    end: 412,
     begin: 5.7,
     dur: 0.85,
   },
