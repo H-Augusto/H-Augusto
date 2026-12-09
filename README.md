@@ -1,6 +1,6 @@
 # Heitor-Augusto
 
-<p align="center"><strong>Estudante de TI</strong><br/>Redes · Linux · Infraestrutura · Cibersegurança</p>
+<p align="center"><strong>Técnico em Desenvolvimento de Sistemas</strong><br/>Redes · Linux · Infraestrutura · Cibersegurança</p>
 
 <div align="center"><img src="assets/terminal.svg?v=20261208-a935c86" alt="terminal" width="620"/></div>
 
