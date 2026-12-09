@@ -42,11 +42,11 @@ const lines: Line[] = [
     y: 84,
     parts: [
       {
-        text: "heitor-augusto — estudante de ti",
+        text: "heitor-augusto — técnico em desenvolvimento de sistemas",
         color: theme.gray,
       },
     ],
-    end: 272,
+    end: 480,
     begin: 1.05,
     dur: 0.95,
   },
@@ -86,9 +86,9 @@ const lines: Line[] = [
     y: 180,
     parts: [
       { text: "linux  redes  |  ts  node  sql  |  ", color: theme.gray },
-      { text: "estudando cyber", color: theme.accent },
+      { text: "cyber", color: theme.accent },
     ],
-    end: 412,
+    end: 360,
     begin: 5.7,
     dur: 0.85,
   },

@@ -2,15 +2,15 @@
 
 <p align="center"><strong>Técnico em Desenvolvimento de Sistemas</strong><br/>Redes · Linux · Infraestrutura · Cibersegurança</p>
 
-<div align="center"><img src="assets/terminal.svg?v=20261208-a935c86" alt="terminal" width="620"/></div>
+<div align="center"><img src="assets/terminal.svg?v=20261209-70157ae" alt="terminal" width="620"/></div>
 
 ## Estatísticas
 
-<div align="center"><img src="assets/stats.svg?v=20261208-a935c86" alt="Resumo do GitHub" width="440"/></div>
+<div align="center"><img src="assets/stats.svg?v=20261209-70157ae" alt="Resumo do GitHub" width="440"/></div>
 
 ## Foco atual
 
-<div align="center"><img src="assets/focus.svg?v=20261208-a935c86" alt="Foco atual: Linux, redes, cibersegurança e TypeScript" width="440"/></div>
+<div align="center"><img src="assets/focus.svg?v=20261209-70157ae" alt="Foco atual: Linux, redes, cibersegurança e TypeScript" width="440"/></div>
 
 ## Stack
 

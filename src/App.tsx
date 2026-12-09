@@ -93,7 +93,7 @@ const projects: Project[] = [
 
 const Header = () => (
   <p align="center">
-    <strong>Estudante de TI</strong>
+    <strong>Técnico em Desenvolvimento de Sistemas</strong>
     <br />
     Redes · Linux · Infraestrutura · Cibersegurança
   </p>
